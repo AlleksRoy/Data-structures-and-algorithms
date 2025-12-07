@@ -1,0 +1,35 @@
+READ 0
+LOAD 0
+STORE 20
+
+READ 1
+LOAD 1
+STORE 21
+
+LOOP:
+    LOAD 20
+    SUB =1
+    STORE 20
+    JZ END
+
+    READ 1
+    LOAD 1
+    STORE 22
+
+    LOAD 22
+    SUB 21
+    JGTZ UPDATE
+
+    JMP NEXT
+
+UPDATE:
+    LOAD 22
+    STORE 21
+
+NEXT:
+    JMP LOOP
+
+END:
+    LOAD 21
+    WRITE 0
+    HALT
